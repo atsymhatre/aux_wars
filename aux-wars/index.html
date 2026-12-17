@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UG Rap Wars</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="bg" aria-hidden="true"></div>
+
+  <main>
+    <section id="landing" class="screen">
+      <h1 class="logo">UG RAP<span class="red">_</span>WARS</h1>
+      <p class="sub">Six people. Three rounds. Play your clip, get rated, settle it.</p>
+      <form id="joinForm" class="panel narrow">
+        <label>Display name
+          <input id="name" maxlength="16" placeholder="your name" required autocomplete="off">
+        </label>
+        <label>Room code <span class="dim">(leave blank to create a room)</span>
+          <input id="code" maxlength="4" placeholder="ABCD" autocomplete="off">
+        </label>
+        <button type="submit" class="btn">Enter</button>
+        <button type="button" id="quickBtn" class="btn ghost">Quick play</button>
+        <p id="landingErr" class="err"></p>
+      </form>
+    </section>
+
+    <section id="room" class="screen hidden">
+      <header class="topbar">
+        <div class="logo small">UG RAP<span class="red">_</span>WARS</div>
+        <div class="roomtag">ROOM <strong id="roomCode">----</strong></div>
+        <div id="roundInfo" class="roundinfo"></div>
+      </header>
+
+      <div class="grid">
+        <div class="col-main">
+          <div class="panel theme">
+            <small>THIS ROOM'S THEME</small>
+            <h2 id="theme">waiting...</h2>
+            <form id="themeForm" class="themeset hidden">
+              <input id="themeInput" list="themeList" maxlength="40" placeholder="type any theme" autocomplete="off">
+              <datalist id="themeList"></datalist>
+              <button class="btn ghost" type="submit">Set theme</button>
+            </form>
+            <div class="skiprow">
+              <button id="skipBtn" class="btn ghost" type="button">Skip theme</button>
+              <span id="skipCount" class="dim"></span>
+            </div>
+          </div>
+
+          <div class="panel stage">
+            <div id="status" class="status">Waiting for the host to start.</div>
+            <div id="playWrap" class="playwrap hidden">
+              <div id="player"></div>
+              <div id="playInfo" class="dim"></div>
+            </div>
+            <div id="rateBox" class="rate hidden">
+              <div class="dim" id="rateHint">Rate this clip from 1 to 10</div>
+              <div class="scale" id="scale"></div>
+            </div>
+          </div>
+
+          <div class="panel upload" id="uploadPanel">
+            <h3>Upload your clip</h3>
+            <form id="clipForm" class="clipform">
+              <input id="clipUrl" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+              <button class="btn" type="submit">Submit clip</button>
+              <input id="clipStart" type="hidden" value="0">
+            </form>
+            <div id="previewBox" class="hidden previewbox">
+              <div id="preview"></div>
+              <label class="startlabel">Start point: <strong id="startLabel">0:00</strong>
+                <input id="startSlider" type="range" min="0" max="0" step="1" value="0">
+              </label>
+            </div>
+            <p class="dim small">Only the 15 seconds starting at your start point play. Videos that block embedding get skipped.</p>
+            <p id="clipErr" class="err"></p>
+          </div>
+
+          <div class="panel results">
+            <h3>Results</h3>
+            <ul id="results" class="list"></ul>
+          </div>
+        </div>
+
+        <aside class="col-side">
+          <div class="panel">
+            <h3>Members</h3>
+            <ul id="members" class="list"></ul>
+            <button id="startBtn" class="btn" type="button">Start battle</button>          </div>
+
+          <div class="panel">
+            <h3>Soundboard</h3>
+            <div id="sounds" class="soundgrid"></div>
+          </div>
+
+          <div class="panel chat">
+            <h3>Chat</h3>
+            <div id="chatLog" class="chatlog"></div>
+            <form id="chatForm" class="chatform">
+              <input id="chatInput" maxlength="300" placeholder="say something" autocomplete="off">
+              <button class="btn" type="submit">Send</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="sounds.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
