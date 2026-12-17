@@ -1,0 +1,9 @@
+# Render blueprint. Connect the GitHub repo in Render and it reads these settings.
+services:
+  - type: web
+    name: aux-wars
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
